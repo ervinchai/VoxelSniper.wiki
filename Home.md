@@ -14,3 +14,5 @@ With that change, recent Minecraft versions have removed numerical block IDs (th
 With numerical IDs and data values being phased out and deprecated, we will now have to move towards Material and BlockData implementations. This is highly beneficial as they do not use hardcoded values, which increases backwards and forwards compatibility on the Bukkit API.
 
 Remember how I said that BlockData is block-specific data? That means that you cannot apply an `age` tag (which belongs to a wheat crop) to a grass block. In the Bukkit API, `Material` is also bound to `BlockData`, which enforces this block-specific data restriction. To elaborate, that simply means that if you want to assign some block data, you would need to use Bukkit APIs and **create it again** with the desired data. It is no longer possible using this convention to simply replace the data values of a block. Thus, the ink performer was removed.
+
+In tandem with that, now when you left click a block with an Arrow or Gunpowder, both tools will copy the block in its entirety (i.e. the block type [Material] and the block's data values [BlockData])
