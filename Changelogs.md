@@ -9,8 +9,10 @@ Fixed several brushes that were not working properly:-
 ## VoxelSniper 6.0.1
 * Fixed Shift-Right-Click for VoxelReplace.
 * Fixed /vr for VoxelReplace.
-_DO NOT USE FOR PRODUCTION_
+
+**_DO NOT USE FOR PRODUCTION_**
 
 ## VoxelSniper 6.0.0
 * Initial release.
-_DO NOT USE FOR PRODUCTION_
+
+**_DO NOT USE FOR PRODUCTION_**
