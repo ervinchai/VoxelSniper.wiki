@@ -1,6 +1,6 @@
 Welcome to the VoxelSniper wiki!
 
-## Changes from the original VoxelSniper
+## About Namespaced IDs
 
 In older versions of Minecraft where VoxelSniper was compatible, block IDs are stored numerically. Some blocks also had a data value which could be appended to the end of the block ID to change their appearance. A good example of this is wool, with data values to change the color of the wool. For example, White Wool is `35`, Orange Wool is `35:1`, Magenta Wool is `35:2` and so on. 
 
@@ -9,3 +9,8 @@ In recent Minecraft versions, all block IDs have been changed to a namespaced ID
 With that change, recent Minecraft versions have removed numerical block IDs (they still exist, but newer blocks don't have them) and deprecated data values. Instead, each and every block is now its own `Material` type in the eyes of Bukkit. `BlockData` is the implementation of the `Material`, and contains **block-specific data**. Think about the wheat crop and its growing stages; the `BlockData` of the wheat would be `minecraft:wheat[age=0]` for an ungrown crop, and `minecraft:wheat[age=7]` for a full grown one. Since it is block-specific, this means that the `age` tag can only be applied to blocks that support this tag. Attempting to apply it to a grass block, for example will restrict you from doing so.
 
 
+## Mechanic Changes from the Original VoxelSniper
+
+With numerical IDs and data values being phased out and deprecated, we will now have to move towards Material and BlockData implementations. This is highly beneficial as they do not use hardcoded values, which increases backwards and forwards compatibility on the Bukkit API.
+
+Remember how I said that BlockData is block-specific data? That means that you cannot apply an `age` tag (which belongs to a wheat crop) to a grass block. In the Bukkit API, `Material` is also bound to `BlockData`, which enforces this block-specific data restriction. To elaborate, that simply means that if you want to assign some block data, you would need to use Bukkit APIs and **create it again** with the desired data. It is no longer possible using this convention to simply replace the data values of a block. Thus, the ink performer was removed.
