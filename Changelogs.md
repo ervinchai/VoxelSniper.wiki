@@ -1,5 +1,4 @@
 ## VoxelSniper 6.1.0 [spinning-wizard]
-Hello, Voxel!
 \
 New features:
 * **Added tab completion across all commands and brush subcommands**
